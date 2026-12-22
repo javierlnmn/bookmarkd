@@ -1,0 +1,74 @@
+<div class="fixed inset-x-0 bottom-4 z-40 mx-auto w-11/12 max-w-lg flex items-center gap-2 p-2 bg-stone-800 border border-stone-700 rounded-2xl shadow-2xl">
+  <div class="relative flex-1 min-w-0">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+    </div>
+    <input
+      data-bookmarks-filters-target="searchbar"
+      data-action="input->bookmarks-filters#searchbar"
+      type="text"
+      aria-label="Search folders or bookmarks"
+      placeholder="Search..."
+      class="w-full pl-10 pr-4 h-10 bg-stone-900 border border-transparent hover:border-stone-700 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 rounded-xl text-sm text-stone-100 placeholder-stone-500 transition-all outline-none"
+    />
+  </div>
+
+  <div class="relative" data-controller="dropdown">
+    <button
+      type="button"
+      aria-label="Filter by tags"
+      data-action="click->dropdown#toggle"
+      class="flex items-center gap-2 h-10 px-3 hover:bg-stone-700/50 rounded-xl text-sm font-medium text-stone-300 hover:text-white transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+      </svg>
+      <span class="max-sm:hidden">Filter</span>
+    </button>
+
+    <div data-dropdown-target="list" class="hidden absolute right-0 bottom-full mb-4 min-w-[200px] p-2 bg-stone-800 border border-stone-700 rounded-xl shadow-xl z-50">
+      <p class="text-xs font-medium text-stone-400 px-2 mb-2">Select tags</p>
+      <div id="tags-filter_container" class="flex flex-col gap-1 max-h-48 overflow-y-auto">
+        <% if Current.user.present? %>
+          <%= render partial: "tags/filter_tag", collection: Current.user.tags, as: :tag %>
+        <% end %>
+      </div>
+      <div class="border-t border-stone-700 mt-2 pt-2">
+        <button
+          type="button"
+          class="cursor-pointer w-full px-3 py-1.5 text-xs font-medium text-stone-400 hover:text-stone-100 hover:bg-stone-700/50 rounded-lg transition-colors"
+          data-action="click->bookmarks-filters#tagsReset"
+        >
+          Clear filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <% if !@folder || @folder.is_owner_or_collaborator?(Current.user) %>
+    <div data-controller="dropdown" class="relative">
+      <button type="button" data-action="dropdown#toggle" class="btn-primary">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        New
+      </button>
+
+      <div data-dropdown-target="list" class="hidden absolute right-0 bottom-full mb-4 w-48 bg-stone-800 border border-stone-700 rounded-xl p-2 shadow-xl z-50">
+        <%= link_to new_bookmark_link,
+            data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
+            class: "flex items-center gap-3 px-4 py-3 text-stone-300 hover:text-white hover:bg-stone-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
+          <svg class="w-4 h-4 text-stone-500 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          New Bookmark
+        <% end %>
+
+        <%= link_to new_folder_link,
+            data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
+            class: "flex items-center gap-3 px-4 py-3 text-stone-300 hover:text-white hover:bg-stone-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
+          <svg class="w-4 h-4 text-stone-500 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          New Folder
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

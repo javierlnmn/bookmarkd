@@ -22,31 +22,6 @@
   </div>
 
   <div class="flex gap-2 items-center">
-    <div data-controller="dropdown" class="relative">
-      <% if !@folder || @folder.is_owner_or_collaborator?(Current.user) %>
-        <button data-action="dropdown#toggle" data-dropdown-target="button" class="btn-primary">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          Add New
-        </button>
-      <% end %>
-
-      <div data-dropdown-target="list" class="hidden absolute top-[calc(100%+8px)] right-0 max-sm:left-0 max-sm:right-auto w-48 bg-stone-800 border border-stone-700 rounded-xl p-2 shadow-xl z-50">
-        <%= link_to bookmark_path,
-            data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
-            class: "flex items-center gap-3 px-4 py-3 text-stone-300 hover:text-white hover:bg-stone-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
-          <svg class="w-4 h-4 text-stone-500 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-          New Bookmark
-        <% end %>
-
-        <%= link_to folder_path,
-            data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
-            class: "flex items-center gap-3 px-4 py-3 text-stone-300 hover:text-white hover:bg-stone-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
-          <svg class="w-4 h-4 text-stone-500 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-          New Folder
-        <% end %>
-      </div>
-    </div>
-
     <% if @folder && @folder.owned_by?(Current.user) %>
       <%= link_to new_folder_folder_collaboration_path(@folder), data: { turbo_frame: 'modal' }, title: "Add collaborator", class: "size-10 inline-flex items-center justify-center bg-stone-800/50 hover:bg-stone-700 text-stone-400 hover:text-white rounded-xl transition-all active:scale-90" do %>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
