@@ -6,10 +6,58 @@
   --color-stone-800: #332d29;
   --color-stone-900: #26211e;
   --color-stone-950: #171412;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @layer components {
   .btn-primary {
     @apply inline-flex h-10 items-center justify-center gap-2 px-5 bg-orange-600 hover:bg-orange-500 text-stone-950 text-sm font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ribbon {
+    overflow: hidden;
+  }
+
+  .ribbon::after {
+    content: "";
+    position: absolute;
+    z-index: 10;
+    top: -12px;
+    left: var(--ribbon-left, 1.25rem);
+    width: 14px;
+    height: 46px;
+    background: var(--color-orange-600);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
+    pointer-events: none;
+    transition: translate 0.3s var(--ease-spring);
+  }
+
+  .group:is(:hover, :focus-within) .ribbon::after {
+    translate: 0 8px;
+  }
+
+  .folder-tab {
+    border-top-left-radius: 0;
+  }
+
+  .folder-tab::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 88px;
+    height: 12px;
+    background: var(--color-blue-600);
+    translate: 0 5px;
+    clip-path: inset(0 0 5px 0 round 8px 8px 0 0);
+    pointer-events: none;
+    transition:
+      translate 0.2s ease-out,
+      clip-path 0.2s ease-out;
+  }
+
+  .folder-tab:is(:hover, :focus-within)::before {
+    translate: 0 0;
+    clip-path: inset(0 0 0 0 round 8px 8px 0 0);
   }
 }
