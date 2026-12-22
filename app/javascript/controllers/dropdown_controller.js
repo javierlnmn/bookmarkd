@@ -3,7 +3,16 @@ import { Controller } from "@hotwired/stimulus";
 export default class extends Controller {
   static targets = ["list"];
 
-  toggle() {
+  connect() {
+    document.addEventListener("pointerdown", this.hideOnOutsideClick);
+  }
+
+  disconnect() {
+    document.removeEventListener("pointerdown", this.hideOnOutsideClick);
+  }
+
+  toggle(event) {
+    this.toggleButton = event.currentTarget;
     this.listTarget.classList.toggle("hidden");
     this.listTarget.removeAttribute("data-upwards");
 
@@ -16,6 +25,16 @@ export default class extends Controller {
 
   hide() {
     this.listTarget.classList.add("hidden");
-    this.listTarget.classList.remove("flex");
   }
+
+  hideOnOutsideClick = ({ target }) => {
+    if (
+      this.listTarget.contains(target) ||
+      this.toggleButton?.contains(target)
+    ) {
+      return;
+    }
+
+    this.hide();
+  };
 }
