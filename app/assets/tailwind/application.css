@@ -58,7 +58,7 @@
   }
 
   .card-enter {
-    animation: card-enter 0.35s ease-out backwards;
+    animation: float 0.35s ease-out backwards;
   }
 
   .card-enter:nth-child(3n + 2) {
@@ -69,17 +69,20 @@
     animation-delay: 80ms;
   }
 
-  /* clip-path and not scale: dropdown_controller measures the list as it opens. */
-  [data-dropdown-target="list"] {
-    animation: unroll-down 0.18s ease-out;
+  [data-dropdown-target="list"],
+  dialog,
+  dialog::backdrop,
+  .modal > div {
+    transition:
+      opacity 0.15s ease-in,
+      transform 0.15s ease-in,
+      overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
   }
 
-  [data-dropdown-target="list"][data-upwards] {
-    animation-name: unroll-up;
-  }
-
+  [data-dropdown-target="list"],
   dialog[open]:not(.modal) {
-    animation: grow 0.2s ease-out;
+    animation: float 0.2s ease-out;
   }
 
   dialog[open]::backdrop {
@@ -91,42 +94,31 @@
     animation: fade 0.2s ease-out;
 
     > div {
-      animation: grow 0.2s ease-out;
+      animation: float 0.2s ease-out;
     }
   }
-}
 
-@keyframes card-enter {
-  from {
+  [data-dropdown-target="list"].hidden,
+  dialog:not([open]) {
     opacity: 0;
-    translate: 0 8px;
+    pointer-events: none;
   }
-}
 
-@keyframes unroll-down {
-  from {
+  dialog:not([open])::backdrop {
     opacity: 0;
-    clip-path: inset(-40px -40px 100% -40px);
   }
-  to {
-    clip-path: inset(-40px);
-  }
-}
 
-@keyframes unroll-up {
-  from {
-    opacity: 0;
-    clip-path: inset(100% -40px -40px -40px);
-  }
-  to {
-    clip-path: inset(-40px);
+  [data-dropdown-target="list"].hidden,
+  dialog:not([open], .modal),
+  .modal:not([open]) > div {
+    transform: translateY(8px);
   }
 }
 
-@keyframes grow {
+@keyframes float {
   from {
     opacity: 0;
-    scale: 0.96;
+    transform: translateY(8px);
   }
 }
 

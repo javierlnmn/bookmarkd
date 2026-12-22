@@ -3,7 +3,7 @@
   <body class="line-seed">
     <%= turbo_frame_tag 'modal' do %>
       <%= tag.dialog(
-          class: 'modal hidden open:flex fixed inset-0 z-50 h-full w-full bg-black/60 backdrop-blur-md p-0 border-none items-center justify-center duration-300',
+          class: 'modal hidden open:flex fixed inset-0 z-50 h-full w-full bg-black/60 backdrop-blur-md p-0 border-none items-center justify-center',
           open: response.message&.start_with?('Unprocessable'),
           data: { controller: 'modal' }
       ) do %>
