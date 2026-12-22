@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-stone-500: #8f8780;
-  --color-stone-700: #47403b;
-  --color-stone-800: #332d29;
-  --color-stone-900: #26211e;
-  --color-stone-950: #171412;
+  --color-stone-500: #8a8681;
+  --color-stone-700: #43403d;
+  --color-stone-800: #302d2b;
+  --color-stone-900: #232120;
+  --color-stone-950: #151413;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
