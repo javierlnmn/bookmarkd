@@ -23,9 +23,9 @@
             <% end %>
             <%= folder.name %>
           </h3>
-          <p class="text-xs font-medium text-zinc-400 truncate mt-1">
-            <%= folder.description.presence || "No description" %>
-          </p>
+          <% if folder.description.present? %>
+            <p class="text-xs font-medium text-zinc-400 truncate mt-1"><%= folder.description %></p>
+          <% end %>
         <% end %>
       </div>
 

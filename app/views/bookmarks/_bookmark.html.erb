@@ -5,7 +5,7 @@
   data-search-text="<%= [bookmark.name, bookmark.description].join("\n") %>"
 >
   <div class="flex flex-col gap-4 h-full">
-    <div class="relative overflow-hidden rounded-xl rounded-b-none -mx-5 -mt-5 mb-2 min-h-[120px]">
+    <div class="relative overflow-hidden rounded-t-2xl -mx-5 -mt-5 bg-zinc-800/30 <%= "min-h-[120px]" if bookmark.thumbnail.present? %>">
       <% if bookmark.thumbnail.present? %>
         <div class="absolute inset-0 z-0">
           <img 
@@ -16,15 +16,6 @@
             onerror="this.parentElement.style.display='none'"
           />
           <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/50 to-zinc-950/70"></div>
-        </div>
-      <% else %>
-        <div class="absolute inset-0 bg-gradient-to-br from-zinc-900/60 via-zinc-800/50 to-zinc-900/70">
-          <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);"></div>
-          <div class="absolute inset-0 flex items-center justify-center opacity-20">
-            <svg class="w-24 h-24 text-orange-500/30" fill="currentColor" stroke="none" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-            </svg>
-          </div>
         </div>
       <% end %>
       
@@ -39,6 +30,9 @@
             </svg>
             <%= bookmark.name %>
           </h3>
+          <% if bookmark.domain %>
+            <p class="pl-6 text-xs text-zinc-400 truncate"><%= bookmark.domain %></p>
+          <% end %>
         </div>
         
         <a href="<%= bookmark.url %>" target="_blank" class="p-2.5 bg-zinc-800/70 backdrop-blur-sm text-zinc-300 hover:text-white hover:bg-zinc-700/80 rounded-xl transition-all active:scale-90 z-20">
@@ -47,16 +41,9 @@
       </div>
     </div>
 
-    <!-- Description section -->
-    <div class="flex items-end gap-1 relative">
-      <p class="text-xs font-medium text-zinc-400 whitespace-nowrap truncate leading-tight">
-        <% if bookmark.description.blank? %>
-          No description
-        <% else %>
-          <%= bookmark.description %>
-        <% end %>
-      </p>
-      <% unless bookmark.description.blank? %>
+    <% if bookmark.description.present? %>
+      <div class="flex items-end gap-1 relative">
+        <p class="text-xs font-medium text-zinc-400 truncate leading-tight"><%= bookmark.description %></p>
         <div data-controller="dropdown" class="flex flex-col justify-center group/info">
           <button data-action="dropdown#toggle" data-dropdown-target="button" >
             <svg class="w-4 h-4 text-zinc-500 group-hover/info:text-orange-400 transition-colors duration-200 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-label="Information">
@@ -69,8 +56,8 @@
             <%= bookmark.description %>
           </p>
         </div>
-      <% end %>
-    </div>
+      </div>
+    <% end %>
 
     <% can_edit = bookmark.editable_by?(Current.user) %>
     <% is_collaborator = can_edit && Current.user.id != bookmark.user_id %>

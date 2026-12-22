@@ -13,6 +13,10 @@ class Bookmark < ApplicationRecord
     end
   end
 
+  def domain
+    url[%r{://(?:[^/?#]*@)?(?:www\.)?([^/:?#]+)}i, 1]
+  end
+
   def owned_by?(user)
     user.present? && user.id == user_id
   end
