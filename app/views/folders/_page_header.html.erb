@@ -30,17 +30,17 @@
         </button>
       <% end %>
 
-      <div data-dropdown-target="list" class="hidden absolute top-[calc(100%+8px)] right-0 max-sm:left-0 max-sm:right-auto  w-48 bg-zinc-900 border border-zinc-800 rounded-2xl p-2 shadow-2xl z-50 animate-in fade-in zoom-in duration-200">
+      <div data-dropdown-target="list" class="hidden absolute top-[calc(100%+8px)] right-0 max-sm:left-0 max-sm:right-auto w-48 bg-zinc-800 border border-zinc-700 rounded-xl p-2 shadow-xl z-50">
         <%= link_to bookmark_path,
             data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
-            class: "flex items-center gap-3 px-4 py-3 text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-xl transition-colors text-sm font-semibold group" do %>
+            class: "flex items-center gap-3 px-4 py-3 text-zinc-300 hover:text-white hover:bg-zinc-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
           <svg class="w-4 h-4 text-zinc-500 group-hover:text-orange-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
           New Bookmark
         <% end %>
 
         <%= link_to folder_path,
             data: { turbo_frame: 'modal', action: "click->dropdown#hide" },
-            class: "flex items-center gap-3 px-4 py-3 text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-xl transition-colors text-sm font-semibold group" do %>
+            class: "flex items-center gap-3 px-4 py-3 text-zinc-300 hover:text-white hover:bg-zinc-700/50 rounded-lg transition-colors text-sm font-semibold group" do %>
           <svg class="w-4 h-4 text-zinc-500 group-hover:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
           New Folder
         <% end %>
