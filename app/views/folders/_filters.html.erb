@@ -30,7 +30,7 @@
     </button>
 
     <div data-dropdown-target="list" class="hidden absolute right-0 top-full mt-2 min-w-[200px] p-2 bg-zinc-800 border border-zinc-700 rounded-xl shadow-xl z-50">
-      <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 px-2 mb-2">Select tags</p>
+      <p class="text-xs font-medium text-zinc-500 px-2 mb-2">Select tags</p>
       <div id="tags-filter_container" class="flex flex-col gap-1 max-h-48 overflow-y-auto">
         <% if Current.user.present? %>
           <%= render partial: "tags/filter_tag", collection: Current.user.tags, as: :tag %>
