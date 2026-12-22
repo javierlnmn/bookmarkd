@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-stone-500: #8f8780;
+  --color-stone-700: #47403b;
+  --color-stone-800: #332d29;
+  --color-stone-900: #26211e;
+  --color-stone-950: #171412;
+}
+
 @layer components {
   .btn-primary {
-    @apply inline-flex h-10 items-center justify-center gap-2 px-5 bg-orange-600 hover:bg-orange-500 text-zinc-950 text-sm font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex h-10 items-center justify-center gap-2 px-5 bg-orange-600 hover:bg-orange-500 text-stone-950 text-sm font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
   }
 }
