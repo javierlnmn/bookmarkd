@@ -60,4 +60,92 @@
     translate: 0 0;
     clip-path: inset(0 0 0 0 round 8px 8px 0 0);
   }
+
+  .card-enter {
+    animation: card-enter 0.35s ease-out backwards;
+  }
+
+  .card-enter:nth-child(3n + 2) {
+    animation-delay: 40ms;
+  }
+
+  .card-enter:nth-child(3n) {
+    animation-delay: 80ms;
+  }
+
+  /* clip-path and not scale: dropdown_controller measures the list as it opens. */
+  [data-dropdown-target="list"] {
+    animation: unroll-down 0.18s ease-out;
+  }
+
+  [data-dropdown-target="list"][data-upwards] {
+    animation-name: unroll-up;
+  }
+
+  dialog[open]:not(.modal) {
+    animation: grow 0.2s ease-out;
+  }
+
+  dialog[open]::backdrop {
+    animation: fade 0.2s ease-out;
+  }
+
+  /* Folder steps and form errors render a new dialog, which must not animate again. */
+  .modal[open]:not(:has(#move-form, #alert)) {
+    animation: fade 0.2s ease-out;
+
+    > div {
+      animation: grow 0.2s ease-out;
+    }
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes unroll-down {
+  from {
+    opacity: 0;
+    clip-path: inset(-40px -40px 100% -40px);
+  }
+  to {
+    clip-path: inset(-40px);
+  }
+}
+
+@keyframes unroll-up {
+  from {
+    opacity: 0;
+    clip-path: inset(100% -40px -40px -40px);
+  }
+  to {
+    clip-path: inset(-40px);
+  }
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }
