@@ -4,17 +4,8 @@
   model: tag,
   id: "tags-form",
   data: { controller: "reset-form", action: "turbo:submit-end->reset-form#reset" },
-  class: "flex flex-wrap items-end gap-3 max-w-xl"
+  class: "flex flex-wrap items-start gap-3 max-w-xl"
 ) do |form| %>
-  <% if form.object.errors.any? %>
-    <div class="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-200 px-4 py-3 text-sm" id="alert">
-      <svg class="w-4 h-4 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M12 6.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/>
-      </svg>
-      <span><%= form.object.errors.full_messages.first %></span>
-    </div>
-  <% end %>
-
   <div class="w-2/3 flex-1 min-w-[120px] space-y-1.5">
     <%= form.label :name, class: "block text-xs font-medium text-stone-400 ml-1" %>
     <%= form.text_field :name,
@@ -37,7 +28,7 @@
   </div>
 
   <%= form.submit "Save",
-    class: "btn-primary",
+    class: "btn-primary mt-5.5",
     data: {
       turbo_submits_with: "Saving..."
     }

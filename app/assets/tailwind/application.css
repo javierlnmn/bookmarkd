@@ -14,6 +14,10 @@
     @apply inline-flex h-10 items-center justify-center gap-2 px-5 bg-orange-600 hover:bg-orange-500 text-stone-950 text-sm font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
+  .field-with-errors > p {
+    @apply mt-1.5 ml-1 text-xs font-medium text-red-400;
+  }
+
   .ribbon {
     overflow: hidden;
   }
@@ -90,7 +94,7 @@
   }
 
   /* Folder steps and form errors render a new dialog, which must not animate again. */
-  .modal[open]:not(:has(#move-form, #alert)) {
+  .modal[open]:not(:has(#move-form, #alert, .field-with-errors)) {
     animation: fade 0.2s ease-out;
 
     > div {
@@ -113,6 +117,11 @@
   .modal:not([open]) > div {
     transform: translateY(8px);
   }
+}
+
+/* Outside of a layer, to win over the border utilities of the inputs. */
+.field-with-errors > :is(input, textarea) {
+  border-color: var(--color-red-500);
 }
 
 ::view-transition-group(*),
