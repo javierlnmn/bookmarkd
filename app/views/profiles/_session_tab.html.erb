@@ -40,13 +40,13 @@
       </div>
 
       <%= form.submit "Update password",
-        class: "cursor-pointer px-5 py-3 bg-orange-600 hover:bg-orange-500 text-zinc-950 text-sm font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-orange-500/20" %>
+        class: "btn-primary" %>
     <% end %>
   </section>
 
   <section class="space-y-4">
     <h2 class="text-lg font-bold text-white">Log out</h2>
     <p class="text-sm text-zinc-500">End your current session on this device.</p>
-    <%= button_to "Log out", session_path, method: :delete, class: "cursor-pointer px-5 py-3 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white text-sm font-bold rounded-xl border border-zinc-800 transition-all active:scale-95" %>
+    <%= button_to "Log out", session_path, method: :delete, class: "cursor-pointer h-10 px-5 bg-zinc-800/50 hover:bg-zinc-800 text-zinc-300 hover:text-white text-sm font-bold rounded-xl border border-zinc-800 transition-all active:scale-95" %>
   </section>
 </div>
