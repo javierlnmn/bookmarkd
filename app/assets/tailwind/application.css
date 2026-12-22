@@ -36,10 +36,6 @@
     translate: 0 8px;
   }
 
-  .folder-tab {
-    border-top-left-radius: 0;
-  }
-
   .folder-tab::before {
     content: "";
     position: absolute;
