@@ -4,11 +4,15 @@ class FolderCollaboration < ApplicationRecord
 
   attr_accessor :email_address
 
-  validates :user_id, uniqueness: { scope: :folder_id, message: "is already a collaborator on this folder" }
+  validate :user_is_not_collaborator, on: :create
   validate :user_is_not_owner
 
   private
+    def user_is_not_collaborator
+      errors.add(:email_address, "is already a collaborator on this folder") if FolderCollaboration.exists?(folder: folder, user: user)
+    end
+
     def user_is_not_owner
-      errors.add(:user, "is already the owner of this folder") if folder && user_id == folder.user_id
+      errors.add(:email_address, "is already the owner of this folder") if folder && user_id == folder.user_id
     end
 end

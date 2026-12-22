@@ -14,15 +14,13 @@ class FolderCollaborationsController < ApplicationController
   def create
     email_address = params.dig(:folder_collaboration, :email_address)
     collaborator = User.find_by(email_address: email_address)
+    @folder_collaboration = FolderCollaboration.new(folder: @folder, user: collaborator, email_address: email_address)
 
     if collaborator.nil?
-      flash.now[:notice] = "No user found with that email"
-      @folder_collaboration = FolderCollaboration.new(folder: @folder, email_address: email_address)
-      render :new, layout: "modal"
+      @folder_collaboration.errors.add(:email_address, "does not belong to any user")
+      render :new, status: :unprocessable_entity, layout: "modal"
       return
     end
-
-    @folder_collaboration = FolderCollaboration.new(folder: @folder, user: collaborator)
 
     if @folder_collaboration.save
       respond_to do |format|

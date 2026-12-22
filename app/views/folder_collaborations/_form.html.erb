@@ -5,20 +5,6 @@
     data: { controller: "reset-form", action: "turbo:submit-end->reset-form#reset" },
     class: "space-y-4"
   ) do |form| %>
-  <% if @folder_collaboration.errors.any? %>
-    <div class="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-200 px-4 py-3 text-sm" id="alert">
-      <svg class="w-4 h-4 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M12 6.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>
-      <span><%= @folder_collaboration.errors.full_messages.first %></span>
-    </div>
-  <% end %>
-
-  <% if notice = flash[:notice] %>
-    <div class="flex items-start gap-3 rounded-xl border border-stone-700 bg-stone-800/60 text-stone-300 px-4 py-3 text-sm" id="notice">
-      <svg class="w-4 h-4 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M12 6.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>
-      <span><%= notice %></span>
-    </div>
-  <% end %>
-
   <div class="space-y-1.5">
     <%= form.label :email_address, "Collaborator email", class: "block text-xs font-medium text-stone-400 ml-1" %>
     <%= form.email_field :email_address,
