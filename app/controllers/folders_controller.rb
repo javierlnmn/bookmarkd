@@ -67,7 +67,7 @@ class FoldersController < ApplicationController
     if @folder.update(folder_params)
       redirect_to @folder.parent || folders_path
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
 

@@ -45,7 +45,7 @@ class BookmarksController < ApplicationController
 
       redirect_to @bookmark.folder || folders_path
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity, layout: "modal"
     end
   end
 
