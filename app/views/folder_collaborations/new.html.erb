@@ -10,14 +10,14 @@
     <% inherited_collaborators = @folder.inherited_collaborators %>
     <% if inherited_collaborators.any? %>
       <div class="space-y-1">
-        <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 ml-1 mb-2">Inherited from parent folders</p>
+        <p class="text-xs font-medium text-stone-400 ml-1 mb-2">Inherited from parent folders</p>
         <div class="flex flex-wrap gap-2">
           <% inherited_collaborators.each do |user| %>
-            <div class="h-7 inline-flex items-center gap-2 py-px px-2 rounded-lg bg-zinc-800/30 border border-dashed border-zinc-700 w-fit shrink-0" title="Inherited from a parent folder">
-              <svg class="w-3 h-3 text-zinc-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="h-7 inline-flex items-center gap-2 py-px px-2 rounded-lg bg-stone-800/30 border border-dashed border-stone-700 w-fit shrink-0" title="Inherited from a parent folder">
+              <svg class="w-3 h-3 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
               </svg>
-              <span class="text-xs font-medium text-zinc-400 truncate"><%= user.email_address %></span>
+              <span class="text-xs font-medium text-stone-400 truncate"><%= user.email_address %></span>
             </div>
           <% end %>
         </div>
@@ -25,7 +25,7 @@
     <% end %>
 
     <div class="space-y-1">
-      <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 ml-1 mb-2">Current collaborators</p>
+      <p class="text-xs font-medium text-stone-400 ml-1 mb-2">Current collaborators</p>
       <div id="<%= dom_id(@folder) %>-collaborators_container" class="flex flex-wrap gap-2 overflow-y-auto pr-1 -mr-1 max-h-60">
         <% if @folder.folder_collaborations.any? %>
           <%= render partial: "folder_collaborations/collaborator", collection: @folder.folder_collaborations, as: :folder_collaboration %>

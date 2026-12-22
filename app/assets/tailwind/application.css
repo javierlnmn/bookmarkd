@@ -1,1 +1,146 @@
 @import "tailwindcss";
+
+@theme {
+  --color-stone-500: #8a8681;
+  --color-stone-700: #43403d;
+  --color-stone-800: #302d2b;
+  --color-stone-900: #232120;
+  --color-stone-950: #151413;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-10 items-center justify-center gap-2 px-5 bg-orange-600 hover:bg-orange-500 text-stone-950 text-sm font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .ribbon {
+    overflow: hidden;
+  }
+
+  .ribbon::after {
+    content: "";
+    position: absolute;
+    z-index: 10;
+    top: -12px;
+    left: var(--ribbon-left, 1.25rem);
+    width: 14px;
+    height: 46px;
+    background: var(--color-orange-600);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%);
+    pointer-events: none;
+    transition: translate 0.3s var(--ease-spring);
+  }
+
+  .group:is(:hover, :focus-within) .ribbon::after {
+    translate: 0 8px;
+  }
+
+  .folder-tab::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 88px;
+    height: 12px;
+    background: color-mix(in oklab, var(--color-blue-600) 40%, var(--color-stone-900));
+    translate: 0 5px;
+    clip-path: inset(0 0 5px 0 round 8px 8px 0 0);
+    pointer-events: none;
+    transition:
+      translate 0.2s ease-out,
+      clip-path 0.2s ease-out;
+  }
+
+  .folder-tab:is(:hover, :focus-within)::before {
+    translate: 0 0;
+    clip-path: inset(0 0 0 0 round 8px 8px 0 0);
+  }
+
+  .card-enter {
+    animation: float 0.35s ease-out backwards;
+  }
+
+  .card-enter:nth-child(3n + 2) {
+    animation-delay: 40ms;
+  }
+
+  .card-enter:nth-child(3n) {
+    animation-delay: 80ms;
+  }
+
+  [data-dropdown-target="list"],
+  dialog,
+  dialog::backdrop,
+  .modal > div {
+    transition:
+      opacity 0.15s ease-in,
+      transform 0.15s ease-in,
+      overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
+  }
+
+  [data-dropdown-target="list"],
+  dialog[open]:not(.modal) {
+    animation: float 0.2s ease-out;
+  }
+
+  dialog[open]::backdrop {
+    animation: fade 0.2s ease-out;
+  }
+
+  /* Folder steps and form errors render a new dialog, which must not animate again. */
+  .modal[open]:not(:has(#move-form, #alert)) {
+    animation: fade 0.2s ease-out;
+
+    > div {
+      animation: float 0.2s ease-out;
+    }
+  }
+
+  [data-dropdown-target="list"].hidden,
+  dialog:not([open]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  [data-dropdown-target="list"].hidden,
+  dialog:not([open], .modal),
+  .modal:not([open]) > div {
+    transform: translateY(8px);
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes float {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

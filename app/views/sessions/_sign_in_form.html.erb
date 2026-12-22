@@ -1,8 +1,8 @@
 <div class="space-y-6">
   <div class="space-y-2">
-    <p class="text-xs font-semibold tracking-[0.2em] text-orange-400 uppercase">Welcome back</p>
+    <p class="text-sm font-medium text-orange-400">Welcome back</p>
     <h1 class="text-3xl font-bold text-white">Sign in</h1>
-    <p class="text-sm text-zinc-500">Access your saved folders and bookmarks.</p>
+    <p class="text-sm text-stone-500">Access your saved folders and bookmarks.</p>
   </div>
 
   <% if alert = flash[:alert] %>
@@ -21,29 +21,29 @@
 
   <%= form_with url: session_url, class: "space-y-4" do |form| %>
     <div class="space-y-1.5">
-      <%= form.label :email_address, "Email", class: "block text-[10px] font-bold uppercase tracking-widest text-zinc-600 ml-1" %>
+      <%= form.label :email_address, "Email", class: "block text-xs font-medium text-stone-400 ml-1" %>
       <%= form.text_field :email_address,
           required: true,
           autofocus: true,
           autocomplete: "username",
           placeholder: "you@example.com",
           value: params[:email_address],
-          class: "w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-orange-500/10 focus:border-orange-500/40 transition-all" %>
+          class: "w-full bg-stone-800/80 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-orange-500/10 focus:border-orange-500/40 transition-all" %>
     </div>
 
     <div class="space-y-1.5">
-      <%= form.label :password, "Password", class: "block text-[10px] font-bold uppercase tracking-widest text-zinc-600 ml-1" %>
+      <%= form.label :password, "Password", class: "block text-xs font-medium text-stone-400 ml-1" %>
       <%= form.password_field :password,
           required: true,
           autocomplete: "current-password",
           placeholder: "••••••••",
           maxlength: 72,
-          class: "w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-orange-500/10 focus:border-orange-500/40 transition-all" %>
+          class: "w-full bg-stone-800/80 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-orange-500/10 focus:border-orange-500/40 transition-all" %>
     </div>
 
     <div class="pt-2">
       <%= form.submit "Sign in",
-        class: "w-full cursor-pointer px-5 py-3 bg-orange-600 hover:bg-orange-500 text-zinc-950 text-sm font-bold rounded-xl transition-all active:scale-95 shadow-lg shadow-orange-500/20" %>
+        class: "w-full btn-primary" %>
     </div>
   <% end %>
 </div>

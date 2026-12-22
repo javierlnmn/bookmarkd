@@ -13,7 +13,10 @@ export default class extends Controller {
 
   toggle(event) {
     this.toggleButton = event.currentTarget;
-    this.listTarget.classList.toggle("hidden");
+
+    const isHidden = this.listTarget.classList.toggle("hidden");
+    if (isHidden) return;
+
     this.listTarget.removeAttribute("data-upwards");
 
     const { bottom } = this.listTarget.getBoundingClientRect();

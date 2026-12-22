@@ -4,42 +4,11 @@ export default class extends Controller {
   static targets = ["searchbar", "tag", "bookmark", "folder"];
 
   searchbar() {
-    const value = this.searchbarTarget.value;
+    const value = this.searchbarTarget.value.toLowerCase();
 
-    const bookmarks = this.bookmarkTargets.map((bm) => ({
-      bookmarkRef: bm,
-      name: bm.querySelector("h3.font-bold").innerText,
-      description: bm.querySelector("p.text-xs.font-medium.text-zinc-500")
-        .innerText,
-    }));
-
-    const folders = this.folderTargets.map((bm) => ({
-      folderRef: bm,
-      name: bm.querySelector("h3.font-bold").innerText,
-      description: bm.querySelector("p.text-xs.font-medium.text-zinc-500")
-        .innerText,
-    }));
-
-    for (const bm of bookmarks) {
-      if (
-        !bm.name.toLowerCase().includes(value.toLowerCase()) &&
-        !bm.description.toLowerCase().includes(value.toLowerCase())
-      ) {
-        bm.bookmarkRef.classList.add("hidden");
-      } else {
-        bm.bookmarkRef.classList.remove("hidden");
-      }
-    }
-
-    for (const fo of folders) {
-      if (
-        !fo.name.toLowerCase().includes(value.toLowerCase()) &&
-        !fo.description.toLowerCase().includes(value.toLowerCase())
-      ) {
-        fo.folderRef.classList.add("hidden");
-      } else {
-        fo.folderRef.classList.remove("hidden");
-      }
+    for (const item of [...this.bookmarkTargets, ...this.folderTargets]) {
+      const matches = item.dataset.searchText.toLowerCase().includes(value);
+      item.classList.toggle("hidden", !matches);
     }
   }
 
@@ -57,12 +26,9 @@ export default class extends Controller {
       bookmarkRef: bm,
       tags: [
         ...bm
-          .querySelector("div.flex.flex-wrap.gap-2.relative")
-          .querySelectorAll('[id$="bookmark_tag"]'),
-      ].map(
-        (tagEl) =>
-          tagEl.querySelector("span.text-xs.font-semibold.truncate").innerText,
-      ),
+          .querySelector("[data-bookmark-tags]")
+          .querySelectorAll("[data-tag-name]"),
+      ].map((tagEl) => tagEl.dataset.tagName),
     }));
 
     for (const bm of bookmarks) {
