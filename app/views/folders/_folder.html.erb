@@ -1,6 +1,7 @@
 <div
   id="<%= dom_id folder %>"
   class="group relative folder-tab card-enter w-72 shrink-0 snap-start bg-stone-900 p-4 rounded-2xl rounded-tl-none"
+  style="view-transition-name: <%= dom_id folder %>"
   data-bookmarks-filters-target="folder"
   data-search-text="<%= [folder.name, folder.description].join("\n") %>"
 >

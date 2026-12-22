@@ -1,4 +1,4 @@
-<div class="max-w-6xl w-11/12 mx-auto flex flex-col gap-4">
+<div class="max-w-6xl w-11/12 mx-auto flex flex-col gap-4" style="view-transition-name: <%= dom_id @folder %>">
   <%= render "folders/page_header",
       title: @folder.name,
       subtitle: @folder.description %>
