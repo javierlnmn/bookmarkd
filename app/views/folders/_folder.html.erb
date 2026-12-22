@@ -25,7 +25,7 @@
             <% end %>
             <%= folder.name %>
           </h3>
-          <p class="text-xs font-medium text-zinc-500 truncate mt-1">
+          <p class="text-xs font-medium text-zinc-400 truncate mt-1">
             <%= folder.description.presence || "No description" %>
           </p>
         <% end %>
@@ -41,7 +41,7 @@
     </div>
 
     <div class="mt-auto flex items-center gap-2">
-      <span class="text-xs font-medium text-zinc-500 bg-zinc-800/30 px-2.5 py-1 rounded-lg border border-zinc-800/50">
+      <span class="text-xs font-medium text-zinc-400 bg-zinc-800/30 px-2.5 py-1 rounded-lg border border-zinc-800/50">
         <%= pluralize(folder.children.count + folder.bookmarks.count, 'item') %>
       </span>
 

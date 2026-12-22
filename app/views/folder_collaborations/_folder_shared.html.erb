@@ -23,7 +23,7 @@
             <% end %>
             <%= folder.name %>
           </h3>
-          <p class="text-xs font-medium text-zinc-500 truncate mt-1">
+          <p class="text-xs font-medium text-zinc-400 truncate mt-1">
             <%= folder.description.presence || "No description" %>
           </p>
         <% end %>
@@ -37,11 +37,11 @@
     </div>
 
     <div class="mt-auto flex items-center gap-2">
-      <span class="text-xs font-medium text-zinc-500 bg-zinc-800/30 px-2.5 py-1 rounded-lg border border-zinc-800/50">
+      <span class="text-xs font-medium text-zinc-400 bg-zinc-800/30 px-2.5 py-1 rounded-lg border border-zinc-800/50">
         <%= pluralize(folder.children.count + folder.bookmarks.count, 'item') %>
       </span>
 
-      <span class="ml-auto inline-flex items-center gap-1 text-xs font-medium text-zinc-500 truncate max-w-[60%]" title="Shared by <%= folder.user.email_address %>">
+      <span class="ml-auto inline-flex items-center gap-1 text-xs font-medium text-zinc-400 truncate max-w-[60%]" title="Shared by <%= folder.user.email_address %>">
         <svg class="size-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
           <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
           <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/>

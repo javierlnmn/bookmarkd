@@ -50,7 +50,7 @@
       <% end %>
       <div class="flex items-center gap-2 my-3">
         <div class="flex-1 h-px bg-zinc-800"></div>
-        <span class="text-xs font-medium text-zinc-600">or pick a folder</span>
+        <span class="text-xs font-medium text-zinc-400">or pick a folder</span>
         <div class="flex-1 h-px bg-zinc-800"></div>
       </div>
     <% end %>
@@ -65,7 +65,7 @@
             <span class="text-sm text-zinc-300 truncate flex-1"><%= folder.name %></span>
             <% if folder.children.any? %>
               <%= link_to send("move_#{form_prefix}_form_path", record, browse_id: folder.id),
-                  class: "p-[4px] text-zinc-600 hover:text-zinc-200 hover:bg-zinc-700/60 rounded-lg transition-all" do %>
+                  class: "p-[4px] text-zinc-500 hover:text-zinc-200 hover:bg-zinc-700/60 rounded-lg transition-all" do %>
                 <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 5l7 7-7 7"/>
                 </svg>
@@ -74,7 +74,7 @@
           </label>
         <% end %>
       <% else %>
-        <p class="text-xs text-zinc-600">No folders to move to.</p>
+        <p class="text-xs text-zinc-400">No folders to move to.</p>
       <% end %>
     </div>
   <% end %>

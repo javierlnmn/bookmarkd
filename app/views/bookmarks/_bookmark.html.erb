@@ -49,7 +49,7 @@
 
     <!-- Description section -->
     <div class="flex items-end gap-1 relative">
-      <p class="text-xs font-medium text-zinc-500 whitespace-nowrap truncate leading-tight">
+      <p class="text-xs font-medium text-zinc-400 whitespace-nowrap truncate leading-tight">
         <% if bookmark.description.blank? %>
           No description
         <% else %>
@@ -86,7 +86,7 @@
               <% end %>
             </div>
           <% else %>
-            <p class="text-xs text-zinc-600 italic">No owner tags</p>
+            <p class="text-xs text-zinc-400 italic">No owner tags</p>
           <% end %>
           <div class="h-px bg-zinc-800 my-1.5"></div>
 
@@ -99,7 +99,7 @@
             <%= render "tags/add_tag_control", bookmark: bookmark %>
 
             <div data-controller="dropdown" class="flex items-center group/taginfo">
-              <button type="button" data-action="dropdown#toggle" data-dropdown-target="button" class="text-zinc-600 hover:text-orange-400 transition-colors">
+              <button type="button" data-action="dropdown#toggle" data-dropdown-target="button" class="text-zinc-500 hover:text-orange-400 transition-colors">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-label="How tags work">
                   <circle cx="12" cy="12" r="10" stroke-width="2"/>
                   <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" stroke-linecap="round"/>
