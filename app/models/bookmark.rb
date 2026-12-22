@@ -3,9 +3,20 @@ class Bookmark < ApplicationRecord
   belongs_to :user
   has_and_belongs_to_many :tags
 
+  normalizes :url, with: ->(url) { url.strip }
+
   validates :name, presence: true
-  validates :url, presence: true, format: { with: URI.regexp }
+  validates :url, presence: true
+  validate :url_is_http, if: :url_changed?
   validate :folder_belongs_to_user
+
+  def url_is_http
+    return if url.blank?
+    uri = URI.parse(url)
+    errors.add(:url, :invalid) unless uri.is_a?(URI::HTTP) && uri.host.present?
+  rescue URI::InvalidURIError
+    errors.add(:url, :invalid)
+  end
 
   def folder_belongs_to_user
     if folder
